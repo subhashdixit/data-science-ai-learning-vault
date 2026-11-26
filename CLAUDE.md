@@ -19,14 +19,14 @@ The vault is organized into numbered topic folders representing a learning journ
 - **01-Foundations/** - Programming (Python, NumPy, Pandas, SQL) and Math (Linear Algebra, Calculus, Probability)
 - **02-Statistics-and-Data/** - Statistics, EDA, Data Visualization, Time Series
 - **03-Machine-Learning/** - Supervised/Unsupervised Learning, Model Evaluation, Feature Engineering
-- **04-Deep-Learning/** - Neural Networks, CNNs, RNNs/LSTMs, Transformers, LLMs
+- **04-Deep-Learning/** - Parent introduction, then ANN, RNN, CNN, Transformers,
+  generative models, language models, computer vision, and multimodal notes
 - **05-NLP/** - Basics (tokenization, embeddings), Advanced techniques, Applications
 - **06-AI-Systems/** - RAG, AI Agents, Prompt Engineering
-- **07-MLOps-Deployment/** - MLOps, LLMOps, Data Engineering
+- **07-MLOps-Deployment/** - MLOps, LLMOps, deployment and governance
 - **08-Projects/** - Practical learning projects
 - **09-Interview-Prep/** - Coding practice, ML Theory, System Design, Behavioral questions
-- **10-Daily-Notes/** - Daily learning journal (YYYY-MM-DD.md format)
-- **11-Resources/** - External resources, books, courses
+- **10-Resources/** - External resources, books, courses
 
 ## Color-Coding System
 
@@ -61,12 +61,14 @@ All notes follow a strict 5-color callout system (see `COLOR-CODING-GUIDE.md`):
 9. Resources (external links)
 10. Metadata footer (tags, date, difficulty)
 
-**Daily note structure** (in `10-Daily-Notes/`):
-- YYYY-MM-DD.md filename format
-- Today's focus/goals
-- What I learned (with color-coded highlights)
-- Mistakes made and lessons
-- Tomorrow's plan
+**Reading order:** Follow the numbered Markdown files and the reading links inside each main topic note.
+Use `CURRICULUM.md` as the granular topic map. All Machine Learning notes,
+including learning types, regression, classification, algorithms and shared
+concepts, belong in `03-Machine-Learning/Machine-Learning.md`.
+Keep this as the only file in `03-Machine-Learning/`; do not recreate its former
+subfolders or separate topic notes. The topic hierarchy and earlier folder/file
+outline are recorded in `CURRICULUM.md`. Shared images remain under `images/`.
+Daily notes, generated HTML, notebooks, and generators are archived outside the vault.
 
 ## Obsidian-Specific Features
 
@@ -109,7 +111,27 @@ git push
 - Update the "Last Updated" date in metadata
 
 **When searching for notes:**
-- Each subfolder has a README.md that describes its contents
+- Each broad topic has one main note with its definitions, types, purpose,
+  examples, and reading links. Foundation and Statistics/Data child folders each contain one named subject note.
+  Machine Learning, Deep Learning, NLP, AI Systems and MLOps each use one main note. Do not create a separate overview Markdown just because a folder exists.
+- Maintain complete Deep Learning study notes in
+  `04-Deep-Learning/Deep-Learning.md`: foundations, forward/backpropagation,
+  architectures, training, workflow and applications. Explain shared concepts
+  once and link back to them. Use architecture diagrams that match the described
+  information paths. Keep this as the only file in `04-Deep-Learning/`; its former
+  subfolders are recorded in `CURRICULUM.md`, not separate study notes.
+  Maintain NLP notes in `05-NLP/NLP.md` with the same short explanations,
+  editable steps/tables and meaningful diagrams.
+  AI overview and classical AI foundations belong in the main AI Systems note.
+- Number curriculum folders according to reading order. Machine Learning,
+  Deep Learning and NLP use numbered headings inside their single main Markdown.
+  The type order is supervised, unsupervised, self-supervised, semi-supervised,
+  and reinforcement learning, followed by the shared concepts and workflow.
+- Deep Learning groups architecture/model types, shared training/workflow and
+  applications as sections of `Deep-Learning.md`. Do not recreate its old folders.
+  AI Systems groups methods/system types separately from common system workflow.
+  Use this grouping only when a subject has both kinds of content; do not add
+  empty type or workflow branches to subjects that already fit one note.
 - Use wiki-link format when referencing: `[[folder/note-name]]`
 - Interview prep content is in `09-Interview-Prep/`
 
@@ -120,12 +142,6 @@ git push
 # Use the template as base
 cp 00-TEMPLATE.md "path/to/new-topic.md"
 # Then edit with appropriate content
-```
-
-**Create a daily note:**
-```bash
-# Use ISO date format
-echo "# 📅 $(date +%Y-%m-%d) - Learning Log" > "10-Daily-Notes/$(date +%Y-%m-%d).md"
 ```
 
 **Find notes by topic:**
@@ -148,7 +164,40 @@ find 01-Foundations -name "*.md" -type f
 - **GITHUB-SETUP.md** - Git workflow documentation
 - **.obsidian/snippets/handwritten-colors.css** - CSS for color rendering in Obsidian
 
+## Note-writing preference
+
+- Write like a person making study notes: simple English, standard technical terms,
+  short sentences and crisp explanations. Apply this to definitions, every process
+  step, table explanations, interpretation and checks—not just opening paragraphs.
+- Explain what happens and why it is needed. Keep calculations, assumptions,
+  qualifications and depth; simpler wording must not remove the concept.
+- Keep technical names such as variance, gradient, covariance and regularization.
+  Explain an unfamiliar term briefly instead of replacing it with a vague phrase.
+- Keep worked processes in editable Markdown steps and tables. Use small diagrams
+  when they explain a relationship; do not replace the whole process with a poster.
+- Approved example: “Random Forest Regressor trains multiple decision trees using
+  different training samples and feature choices, then averages their predictions.
+  This reduces the instability of a single tree, whose predictions may change
+  greatly when the training data changes slightly.”
+
 ## Goals and Context
+
+### Google Docs study notes
+
+- Maintain one Machine Learning Google Doc and develop it in reviewable stages:
+  `https://docs.google.com/document/d/1POj5zqY75vJLDKQ5wu2ktYV6hHPopBoNnx_oPasZn78/edit`.
+- Read in this order: fundamentals and a brief learning-type map; supervised
+  regression and its algorithms; supervised classification and its algorithms;
+  unsupervised algorithms; broad self-supervised, semi-supervised, and
+  reinforcement learning introductions. Expand one agreed portion at a time.
+- A visual must explain a relationship, process, architecture, calculation,
+  distribution, or diagnostic pattern. Do not turn a repeated text definition
+  or list into an image just to give every topic an image.
+- Prefer meaningful trees, set diagrams, real plots, flow diagrams, and worked
+  calculations. Give plots labeled axes, and identify dummy data or assumptions.
+- Explain each common concept fully at its natural location and cross-reference
+  it from algorithm lessons. Use short definitions and simple English. Existing
+  later reference sections remain available until their turn for review.
 
 This vault tracks the user's learning journey from foundations through advanced AI topics with a focus on:
 - Building strong fundamentals (Python, Math, Statistics)
@@ -162,3 +211,21 @@ The user prefers:
 - Practical examples with working code
 - Interview-focused content with common gotchas
 - Daily journaling of learning progress
+
+
+## Current note filenames and consolidation
+
+- Foundations: `Python.md`, `NumPy.md`, `Pandas.md`, `SQL.md`, `Math.md`,
+  `Computer-Science.md`, `Software-Engineering.md`, each in its numbered subject folder.
+- Statistics and Data: `Data-Engineering.md`, `Statistics.md`, `Data.md`,
+  `Product-Analytics.md`, `Time-Series.md`, each in its numbered subject folder.
+- AI Systems: `06-AI-Systems/AI-Systems.md` only; methods, agents, RAG,
+  search/recommendations and common workflow are internal sections.
+- MLOps: `07-MLOps-Deployment/MLOps.md` only; includes LLMOps and governance.
+- Projects: `08-Projects/Projects.md`; Interview Prep: `09-Interview-Prep/Interview-Prep.md`.
+- Resources is `10-Resources/`; there is no section 11 or gap at 10.
+- Do not recreate the removed Foundations or Statistics-and-Data overview notes.
+- Use `README.md` for the live file index and `CURRICULUM.md` for the detailed topic map.
+- Preserve useful technical details while simplifying wording. Prefer bold, readable
+  definitions, short steps, worked tables and meaningful diagrams. A picture must
+  add understanding rather than repeat a definition as an image.
